@@ -1,0 +1,11 @@
+id: study-mule-warm-up-policy
+name: study-mule-warm-up-policy
+description: study-mule-warm-up-policy
+category: Custom
+type: custom
+resourceLevelSupported: true
+encryptionSupported: false
+standalone: true
+requiredCharacteristics: []
+providedCharacteristics: []
+configuration: []
