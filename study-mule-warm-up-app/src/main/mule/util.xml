@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<sub-flow name="共通開始subflow" doc:id="ace5634b-c92e-469f-8582-e31292944e90"> 
+		<logger level="INFO" doc:name="begin flow" doc:id="44158dbb-3bc0-4571-b837-2878109e2fb3" message='#[output application/dw --- {msg: "begin flow", flowName: flow.name, payload: payload, attributes: attributes}]'/>
+	</sub-flow>
+	<sub-flow name="共通終了subflow" doc:id="6f04966c-8ad7-415a-b7aa-5651c5f52a70">
+		<logger level="INFO" doc:name="end flow" doc:id="b3e99e23-b755-486d-a836-8d92e60504d7" message='#[output application/dw --- {msg: "end flow", flowName: flow.name}]'/>
+	</sub-flow>
+</mule>

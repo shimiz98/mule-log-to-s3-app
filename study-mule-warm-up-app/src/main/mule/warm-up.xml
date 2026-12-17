@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:my-warm-up-module="http://www.mulesoft.org/schema/mule/my-warm-up-module"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/my-warm-up-module http://www.mulesoft.org/schema/mule/my-warm-up-module/current/mule-my-warm-up-module.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="warmUpFlow" doc:id="127848dc-8058-4bbc-a2a1-e1f229540797" >
+		<my-warm-up-module:my-warm-up-trigger doc:name="My warm up trigger" doc:id="181ca1a6-9985-401c-829f-fcd4a0279cd2" />
+		<flow-ref doc:name="共通開始" doc:id="7edc466d-bc7d-45c3-8ebb-e7ac08c43b00" name="共通開始subflow"/>
+		<ee:transform doc:name="GET /aaa" doc:id="6d1e1be9-d01e-4172-9328-c7868cbc7e6a" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	msg: "hello world!!"
+}]]></ee:set-payload>
+				<ee:set-attributes ><![CDATA[%dw 2.0
+output application/java
+---
+java!myapp::MyFunctions::createHttpRequestAttrs("GET", "/api/*", "/api/aaa", "/api/aaa")
+]]></ee:set-attributes>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="ebd7c261-051f-46f8-b31a-6c4a2d41048c" message="#[output application/dw --- {msg: 'dummy http request for warm-up', attr: attributes, payload: payload}]"/>
+		<flow-ref doc:name="Flow Reference" doc:id="96c31d01-b0de-46cf-980c-74297887f2ef" name="study-mule-warm-up-api-main"/>
+		<ee:transform doc:name="POST /bbb" doc:id="42eaca52-ea30-4e2e-a10d-acca0be11704" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	msg: "hello world!!"
+}]]></ee:set-payload>
+				<ee:set-attributes ><![CDATA[%dw 2.0
+output application/java
+---
+java!myapp::MyFunctions::createHttpRequestAttrs("POST", "/api/*", null, "/api/bbb")
+]]></ee:set-attributes>
+			</ee:message>
+		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="88b069fb-5b4e-40d7-85e0-eee408da6027" name="study-mule-warm-up-api-main"/>
+		<flow-ref doc:name="共通終了" doc:id="8a1614e2-f464-4839-a55a-46e7217d84f8" name="共通終了subflow"/>
+	</flow>
+</mule>

@@ -1,0 +1,22 @@
+openapi: "3.0.0"
+info:
+  title: study-mule-warm-up-api
+  version: v1
+paths:
+  /aaa:
+    get:
+      responses:
+        '200':
+          description: 'ok'
+  /bbb:
+    post:
+      responses:
+        '200':
+          description: 'ok' 
+  /ccc:
+    post:
+      responses:
+        '200':
+          description: 'ok' 
+ 
+ 

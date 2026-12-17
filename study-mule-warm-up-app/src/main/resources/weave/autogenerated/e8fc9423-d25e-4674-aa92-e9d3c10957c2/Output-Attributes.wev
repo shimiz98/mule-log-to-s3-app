@@ -1,0 +1,6 @@
+%dw 2.0
+
+type auto_e8fc9423_d25e_4674_aa92_e9d3c10957c2_Output_Attributes = Any {"class": "java.lang.Object",
+"typeAlias": "Object",
+"typeId": "java.lang.Object"}
+
