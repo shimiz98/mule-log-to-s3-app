@@ -6,6 +6,24 @@ type: custom
 resourceLevelSupported: true
 encryptionSupported: false
 standalone: true
+supportedJavaVersions: ["8", "11", "17"]
 requiredCharacteristics: []
 providedCharacteristics: []
-configuration: []
+configuration:
+  - propertyName: inboundBlockExpression
+    name: inboundBlockExpression
+    description: 入って来るHTTPリクエストをブロックする条件式
+    type: expression
+    defaultValue: "#[attributes.headers['x-block-warm-up'] != null]"
+    optional: false
+    sensitive: false
+    allowMultiple: false
+  - propertyName: outboundBlockExpression
+    name: outboundBlockExpression
+    description: 出て行くHTTPリクエストをブロックする条件式
+    type: expression
+    defaultValue: "#[attributes.headers['x-block-warm-up'] != null]"
+    optional: false
+    sensitive: false
+    allowMultiple: false
+

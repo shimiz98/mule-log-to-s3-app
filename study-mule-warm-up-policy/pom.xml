@@ -6,7 +6,7 @@
 
     <groupId>18db15cf-f32f-493b-a481-d62e685c174f</groupId>
     <artifactId>study-mule-warm-up-policy</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.6</version>
 
     <name>study-mule-warm-up-policy</name>
     <description>study-mule-warm-up-policy</description>
@@ -14,29 +14,11 @@
     <packaging>mule-policy</packaging>
 
     <properties>
-        <mule.maven.plugin.version>3.3.6</mule.maven.plugin.version>
+        <mule.maven.plugin.version>4.7.0</mule.maven.plugin.version>
         <exchange.url>https://maven.anypoint.mulesoft.com/api/v1/organizations/18db15cf-f32f-493b-a481-d62e685c174f/maven</exchange.url>
         <http.policy.transform.extension>3.1.0</http.policy.transform.extension>
     </properties>
 
-    <dependencies>
-        <!-- This extension allows to easily update HTTP attributes from a policy -->
-        <!-- Full documentation: https://docs.mulesoft.com/api-manager/2.x/http-policy-transform -->     
-        <dependency>
-            <groupId>com.mulesoft.anypoint</groupId>
-            <artifactId>mule-http-policy-transform-extension</artifactId>
-            <version>${http.policy.transform.extension}</version>
-            <classifier>mule-plugin</classifier>
-            <!-- HTTP Connector is excluded to avoid packaging it with the policy, since the application's HTTP connector is used -->
-            <exclusions>
-                <exclusion>
-                    <groupId>org.mule.connectors</groupId>
-                    <artifactId>mule-http-connector</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>     
-    </dependencies>
-         
     <build>
         <plugins>
             <plugin>

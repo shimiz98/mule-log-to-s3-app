@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<flow name="aaaFlow" doc:id="d63172ff-26bf-4585-a8f6-7ca383c8f822" >
+		<flow-ref doc:name="Flow Reference" doc:id="70fac8eb-52a1-4004-8e76-5b022ee2dd7f" name="共通開始subflow"/>
+		<http:request doc:name="Request" doc:id="c4be6224-bdcc-4c99-82b0-e9ee277f92ab" method="POST" url="${myapp.upstream.url}"/>
+		<flow-ref doc:name="Flow Reference" doc:id="bb45fb2e-5f9c-47ca-a409-ce9e3418b5db" name="共通終了subflow"/>
+	</flow>
+	<flow name="bbbFlow" doc:id="54245ddd-aeef-4df2-8d7f-71face4df8b9" >
+		<flow-ref doc:name="Flow Reference" doc:id="fbd60fe3-2589-4b22-a86a-61d1754ddfe7" name="共通開始subflow"/>
+		<http:request doc:name="Request" doc:id="f8a0c732-0fa4-4dfb-a906-836f072e6b6d" method="POST" url="${myapp.upstream.url}"/>
+		<flow-ref doc:name="Flow Reference" doc:id="a4722be1-9078-4624-830b-4e42aa1def35" name="共通終了subflow"/>
+	</flow>
+	<flow name="cccFlow" doc:id="31802831-3e8c-43b6-8504-a3b6559f92c8" >
+		<flow-ref doc:name="Flow Reference" doc:id="3d186daf-30c6-4197-9e46-e94df86a0451" name="共通開始subflow"/>
+		<http:request doc:name="Request" doc:id="5c4ff21b-dd6d-48d4-8bed-ac38f583b0ed" method="POST" url="${myapp.upstream.url}"/>
+		<flow-ref doc:name="Flow Reference" doc:id="ac6e8163-739d-4f80-ad6c-b8e7c42cd0bb" name="共通終了subflow"/>
+	</flow>
+</mule>

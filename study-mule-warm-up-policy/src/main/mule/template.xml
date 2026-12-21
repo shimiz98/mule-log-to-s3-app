@@ -10,14 +10,33 @@
 
     <http-policy:proxy name="{{{policyId}}}-custom-policy">
         <http-policy:source>
-
-            <http-policy:execute-next/>
-
-            <http-transform:set-response statusCode="201">
-                <http-transform:body>#[ 'Hello World!' ]</http-transform:body>
-                <http-transform:headers>#[ {'New-Header': 'Hello World!'} ]</http-transform:headers>
-            </http-transform:set-response>
-
+            <logger level="INFO" message="#[output application/dw --- {msg: 'inbound policy 開始', flowName: flow.name, attr: attributes, payload: payload}]"/>
+            <choice>
+                <when expression="{{{inboundBlockExpression}}}">
+                    <logger level="INFO" message="inbound request ブロックします" />
+                    <!-- TODO org.mule.extension.http.api.HttpResponseAttributes を返却する？-->
+                </when>
+                <otherwise >
+                    <logger level="INFO" message="inbound request 通過します" />
+                    <http-policy:execute-next/>
+                </otherwise>
+		    </choice>
+            <logger level="INFO" message="#[output application/dw --- {msg: 'inbound policy 終了', flowName: flow.name, attr: attributes, payload: payload}]"/>
         </http-policy:source>
+
+        <http-policy:operation>
+            <logger level="INFO" message="#[output application/dw --- {msg: 'outbound policy 開始', flowName: flow.name, attr: attributes, payload: payload}]"/>
+            <choice>
+                <when expression="{{{outboundBlockExpression}}}">
+                    <logger level="INFO" message="outbound request ブロックします" />
+                    <!-- TODO org.mule.extension.http.api.HttpResponseAttributes を返却する？-->
+                </when>
+                <otherwise >
+                    <logger level="INFO" message="outbound request 通過します" />
+                    <http-policy:execute-next/>
+                </otherwise>
+		    </choice>
+            <logger level="INFO" message="#[output application/dw --- {msg: 'outbound policy 終了', flowName: flow.name, attr: attributes, payload: payload}]"/>
+        </http-policy:operation>
     </http-policy:proxy>
 </mule>

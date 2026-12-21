@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
-    <apikit:config name="study-mule-warm-up-api-config" api="resource::18db15cf-f32f-493b-a481-d62e685c174f:study-mule-warm-up-api:1.0.0:oas:zip:study-mule-warm-up-api.yaml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+    <apikit:config name="study-mule-warm-up-api-config" api="resource::18db15cf-f32f-493b-a481-d62e685c174f:study-mule-warm-up-api:0.0.1:oas:zip:study-mule-warm-up-api.yaml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
     <flow name="study-mule-warm-up-api-main" doc:id="b7476be5-6ea7-4b60-a306-302bba1b5e20">
         <http:listener config-ref="HTTP_Listener_config" path="/api/*">
             <http:response statusCode="#[vars.httpStatus default 200]">
@@ -121,14 +121,12 @@ output application/json
         </error-handler>
     </flow>
     <flow name="get:\aaa:study-mule-warm-up-api-config">
-		<flow-ref doc:name="共通開始" doc:id="4e36f51b-f03c-47f0-8ba1-a7e4575fca34" name="共通開始subflow"/>
-        <logger level="INFO" message="get:\aaa:study-mule-warm-up-api-config" />
-		<flow-ref doc:name="共通終了" doc:id="9978b5a4-c7b2-4d8c-ae1a-71b940782c09" name="共通終了subflow"/>
+		<flow-ref doc:name="Flow Reference" doc:id="4931424b-d3f0-4609-9cf9-99df6ecaca1e" name="aaaFlow"/>
     </flow>
     <flow name="post:\bbb:study-mule-warm-up-api-config">
-        <logger level="INFO" message="post:\bbb:study-mule-warm-up-api-config" />
+		<flow-ref doc:name="Flow Reference" doc:id="dca57284-5810-4d64-8d87-dc460b34efbe" name="bbbFlow"/>
     </flow>
     <flow name="post:\ccc:study-mule-warm-up-api-config">
-        <logger level="INFO" message="post:\ccc:study-mule-warm-up-api-config" />
+		<flow-ref doc:name="Flow Reference" doc:id="961cc5cb-c86f-40db-918e-f2d1f7d19633" name="cccFlow"/>
     </flow>
 </mule>
